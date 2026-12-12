@@ -1,8 +1,7 @@
 import re
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 
-
-AMOUNT_PATTERN = re.compile(r"^(0|[1-9]\d*)\.(\d{2})$")
+AMOUNT_PATTERN = re.compile(r"^(0|[1-9][0-9]*)\.([0-9]{2})$")
 
 
 def parse_amount(value):
@@ -11,10 +10,7 @@ def parse_amount(value):
     match = AMOUNT_PATTERN.fullmatch(value.strip())
     if match is None:
         raise ValueError("amount")
-    try:
-        amount = Decimal(value.strip())
-    except InvalidOperation as exc:
-        raise ValueError("amount") from exc
+    amount = Decimal(value.strip())
     if amount <= 0:
         raise ValueError("amount")
     return amount

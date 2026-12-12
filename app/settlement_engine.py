@@ -1,4 +1,4 @@
-from decimal import Decimal, ROUND_FLOOR
+from decimal import ROUND_FLOOR, Decimal
 
 
 def balances_for(expenses, members):
@@ -22,7 +22,7 @@ def balances_for(expenses, members):
                 shares[index] += 1
 
         balances[expense["payer"]] += total_paise
-        for person, share in zip(participants, shares):
+        for person, share in zip(participants, shares, strict=True):
             balances[person] -= share
     return balances
 
